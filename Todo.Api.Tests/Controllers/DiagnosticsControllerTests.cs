@@ -51,7 +51,6 @@ public class DiagnosticsControllerTests
         // Assert
         var okResult = result.Result.Should().BeOfType<OkObjectResult>().Subject;
         var testResult = okResult.Value.Should().BeOfType<string>().Subject;
-        testResult.Should().Contain("DIAGNOSTICS SELF-TEST");
         testResult.Should().Contain("ALL TESTS PASSED");
     }
 

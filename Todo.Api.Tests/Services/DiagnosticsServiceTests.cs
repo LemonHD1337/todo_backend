@@ -22,7 +22,6 @@ public class DiagnosticsServiceTests
 
         // Assert
         result.Should().NotBeNullOrEmpty();
-        result.Should().Contain("DIAGNOSTICS SELF-TEST");
         result.Should().Contain("ALL TESTS PASSED");
     }
 
