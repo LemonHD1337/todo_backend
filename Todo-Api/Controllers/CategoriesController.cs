@@ -33,7 +33,6 @@ public class CategoriesController : ControllerBase
         {
             c.Id,
             c.Name,
-            c.Color,
             c.CreatedAt,
             c.UpdatedAt
         });
@@ -44,14 +43,13 @@ public class CategoriesController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<object>> CreateCategory([FromBody] CreateCategoryDto dto)
     {
-        var category = new Category(dto.Name, dto.Color ?? "#808080");
+        var category = new Category(dto.Name);
         await _repository.AddAsync(category);
 
         var result = new
         {
             category.Id,
             category.Name,
-            category.Color,
             category.CreatedAt,
             category.UpdatedAt
         };
@@ -74,5 +72,5 @@ public class CategoriesController : ControllerBase
     }
 }
 
-public record CreateCategoryDto(string Name, string? Color);
+public record CreateCategoryDto(string Name);
 

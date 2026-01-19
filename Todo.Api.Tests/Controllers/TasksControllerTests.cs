@@ -51,7 +51,7 @@ public class TasksControllerTests : IDisposable
     public async Task GetTasks_ShouldReturnAllTasks()
     {
         // Arrange
-        var category = new Category("Work", "#FF0000");
+        var category = new Category("Work");
         await _context.Categories.AddAsync(category);
         await _context.SaveChangesAsync();
 
@@ -73,8 +73,8 @@ public class TasksControllerTests : IDisposable
     public async Task GetTasks_WithCategoryFilter_ShouldReturnFilteredTasks()
     {
         // Arrange
-        var category1 = new Category("Work", "#FF0000");
-        var category2 = new Category("Home", "#00FF00");
+        var category1 = new Category("Work");
+        var category2 = new Category("Home");
         await _context.Categories.AddRangeAsync(category1, category2);
         await _context.SaveChangesAsync();
 
@@ -97,14 +97,14 @@ public class TasksControllerTests : IDisposable
     public async Task GetTasks_WithStatusFilter_ShouldReturnFilteredTasks()
     {
         // Arrange
-        var category = new Category("Work", "#FF0000");
+        var category = new Category("Work");
         await _context.Categories.AddAsync(category);
         await _context.SaveChangesAsync();
 
         var task1 = new TodoTask("Task 1", "Desc", category.Id, Priority.High);
         var task2 = new TodoTask("Task 2", "Desc", category.Id, Priority.Low);
         task2.MarkDone();
-        
+
         await _context.Tasks.AddRangeAsync(task1, task2);
         await _context.SaveChangesAsync();
 
@@ -122,7 +122,7 @@ public class TasksControllerTests : IDisposable
     public async Task CreateTask_WithValidData_ShouldReturnCreatedTask()
     {
         // Arrange
-        var category = new Category("Work", "#FF0000");
+        var category = new Category("Work");
         await _context.Categories.AddAsync(category);
         await _context.SaveChangesAsync();
 
@@ -152,7 +152,7 @@ public class TasksControllerTests : IDisposable
     public async Task MarkTaskDone_WithExistingTask_ShouldUpdateStatus()
     {
         // Arrange
-        var category = new Category("Work", "#FF0000");
+        var category = new Category("Work");
         await _context.Categories.AddAsync(category);
         await _context.SaveChangesAsync();
 

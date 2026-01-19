@@ -38,8 +38,8 @@ public class CategoriesControllerTests
         // Arrange
         var categories = new List<Category>
         {
-            new Category("Work", "#FF0000"),
-            new Category("Home", "#00FF00")
+            new Category("Work"),
+            new Category("Home")
         };
         _repositoryMock.Setup(r => r.GetAllAsync()).ReturnsAsync(categories);
 
@@ -56,9 +56,9 @@ public class CategoriesControllerTests
     public async Task CreateCategory_WithValidData_ShouldReturnCreatedCategory()
     {
         // Arrange
-        var dto = new CreateCategoryDto("New Category", "#0000FF");
+        var dto = new CreateCategoryDto("New Category");
         Category? capturedCategory = null;
-        
+
         _repositoryMock.Setup(r => r.AddAsync(It.IsAny<Category>()))
             .Callback<Category>(c => capturedCategory = c)
             .ReturnsAsync((Category c) => c);
@@ -69,36 +69,16 @@ public class CategoriesControllerTests
         // Assert
         var createdResult = result.Result.Should().BeOfType<CreatedAtActionResult>().Subject;
         createdResult.ActionName.Should().Be(nameof(CategoriesController.GetCategories));
-        
+
         capturedCategory.Should().NotBeNull();
         capturedCategory!.Name.Should().Be("New Category");
-        capturedCategory.Color.Should().Be("#0000FF");
-    }
-
-    [Fact]
-    public async Task CreateCategory_WithNullColor_ShouldUseDefaultColor()
-    {
-        // Arrange
-        var dto = new CreateCategoryDto("Test", null);
-        Category? capturedCategory = null;
-        
-        _repositoryMock.Setup(r => r.AddAsync(It.IsAny<Category>()))
-            .Callback<Category>(c => capturedCategory = c)
-            .ReturnsAsync((Category c) => c);
-
-        // Act
-        await _controller.CreateCategory(dto);
-
-        // Assert
-        capturedCategory.Should().NotBeNull();
-        capturedCategory!.Color.Should().Be("#808080");
     }
 
     [Fact]
     public async Task CreateCategory_ShouldSendSignalREvent()
     {
         // Arrange
-        var dto = new CreateCategoryDto("Test", "#000000");
+        var dto = new CreateCategoryDto("Test");
         _repositoryMock.Setup(r => r.AddAsync(It.IsAny<Category>()))
             .ReturnsAsync((Category c) => c);
 

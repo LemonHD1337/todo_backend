@@ -75,7 +75,6 @@ public class TasksController : ControllerBase
             PriorityValue = t.PriorityScore.Value,
             t.CategoryId,
             CategoryName = t.Category?.Name,
-            CategoryColor = t.Category?.Color,
             t.CreatedAt,
             t.UpdatedAt
         });
@@ -111,7 +110,6 @@ public class TasksController : ControllerBase
             PriorityValue = task.PriorityScore.Value,
             task.CategoryId,
             CategoryName = category?.Name,
-            CategoryColor = category?.Color,
             task.CreatedAt,
             task.UpdatedAt
         };
@@ -143,7 +141,6 @@ public class TasksController : ControllerBase
             PriorityValue = task.PriorityScore.Value,
             task.CategoryId,
             CategoryName = task.Category?.Name,
-            CategoryColor = task.Category?.Color,
             task.CreatedAt,
             task.UpdatedAt
         };
@@ -176,7 +173,6 @@ public class TasksController : ControllerBase
             PriorityValue = task.PriorityScore.Value,
             task.CategoryId,
             CategoryName = task.Category?.Name,
-            CategoryColor = task.Category?.Color,
             task.CreatedAt,
             task.UpdatedAt
         };

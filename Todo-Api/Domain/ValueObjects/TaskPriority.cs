@@ -24,13 +24,6 @@ public class TaskPriority
         return (Priority)Value;
     }
 
-    public static TaskPriority operator +(TaskPriority a, TaskPriority b)
-    {
-        var sum = a.Value + b.Value;
-        if (sum > 3) sum = 3;
-        return new TaskPriority(sum);
-    }
-
     public static bool operator <(TaskPriority a, TaskPriority b)
     {
         return a.Value < b.Value;

@@ -15,7 +15,7 @@ public class DiagnosticsService
         try
         {
             // Test 1: Create Category
-            var category = new Category("Test Category", "#FF0000");
+            var category = new Category("Test Category");
             results.Add($"Category created: {category.GetDebug()}");
 
             // Test 2: Create TodoTask
@@ -41,18 +41,7 @@ public class DiagnosticsService
             var isGreaterThan = highPriority > lowPriority;
             results.Add($"Priority comparison: Low < High = {isLessThan}, High > Low = {isGreaterThan}");
 
-            // Test 5: TaskPriority operators - addition
-            var mediumPriority = new TaskPriority(Priority.Medium);
-            var sumPriority = lowPriority + mediumPriority;
-            results.Add($"Priority addition: Low({lowPriority.Value}) + Medium({mediumPriority.Value}) = {sumPriority.Value}");
-
-            // Test 6: TaskPriority overflow protection
-            var critical1 = new TaskPriority(Priority.Critical);
-            var critical2 = new TaskPriority(Priority.Critical);
-            var sumCritical = critical1 + critical2;
-            results.Add($"Priority overflow: Critical({critical1.Value}) + Critical({critical2.Value}) = {sumCritical.Value} (capped at 3)");
-
-            // Test 7: BaseEntity timestamp
+            // Test 5: BaseEntity timestamp
             var timestampBefore = task.UpdatedAt;
             System.Threading.Thread.Sleep(10);
             task.UpdateTimestamp();
@@ -60,10 +49,10 @@ public class DiagnosticsService
             var timestampChanged = timestampAfter > timestampBefore;
             results.Add($"UpdateTimestamp() test: Changed = {timestampChanged}");
 
-            // Test 8: Validation
+            // Test 6: Validation
             try
             {
-                var invalidCategory = new Category("", "#000000");
+                var invalidCategory = new Category("");
                 results.Add("Validation test FAILED: Empty name should throw exception");
             }
             catch (ArgumentException)

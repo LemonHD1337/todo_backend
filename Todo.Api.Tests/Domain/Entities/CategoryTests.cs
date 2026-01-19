@@ -10,11 +10,10 @@ public class CategoryTests
     public void Constructor_WithValidData_ShouldCreateCategory()
     {
         // Arrange & Act
-        var category = new Category("Work", "#FF5733");
+        var category = new Category("Work");
 
         // Assert
         category.Name.Should().Be("Work");
-        category.Color.Should().Be("#FF5733");
         category.Id.Should().NotBeEmpty();
         category.CreatedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
         category.UpdatedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
@@ -80,7 +79,7 @@ public class CategoryTests
     public void GetDebug_ShouldReturnFormattedString()
     {
         // Arrange
-        var category = new Category("Test", "#000000");
+        var category = new Category("Test");
 
         // Act
         var debug = category.GetDebug();
@@ -88,7 +87,6 @@ public class CategoryTests
         // Assert
         debug.Should().Contain("Category");
         debug.Should().Contain("Test");
-        debug.Should().Contain("#000000");
         debug.Should().Contain(category.Id.ToString());
     }
 
@@ -96,7 +94,7 @@ public class CategoryTests
     public void UpdateTimestamp_ShouldUpdateUpdatedAt()
     {
         // Arrange
-        var category = new Category("Test", "#000000");
+        var category = new Category("Test");
         var originalUpdatedAt = category.UpdatedAt;
         Thread.Sleep(10);
 
@@ -105,17 +103,6 @@ public class CategoryTests
 
         // Assert
         category.UpdatedAt.Should().BeAfter(originalUpdatedAt);
-    }
-
-    [Fact]
-    public void DefaultConstructor_ShouldCreateCategoryWithDefaultColor()
-    {
-        // Arrange & Act
-        var category = new Category();
-        category.Name = "Test";
-
-        // Assert
-        category.Color.Should().Be("#808080");
     }
 }
 

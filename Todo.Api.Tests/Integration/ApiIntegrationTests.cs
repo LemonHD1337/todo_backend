@@ -71,7 +71,7 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
     public async Task CreateCategory_ShouldReturnCreated()
     {
         // Arrange
-        var newCategory = new CreateCategoryDto("Integration Test", "#123456");
+        var newCategory = new CreateCategoryDto("Integration Test");
 
         // Act
         var response = await _client.PostAsJsonAsync("/api/categories", newCategory);
@@ -96,8 +96,8 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
     public async Task CreateTask_ShouldReturnCreated()
     {
         // Arrange - First create a category
-        var categoryResponse = await _client.PostAsJsonAsync("/api/categories", 
-            new CreateCategoryDto("Test Category", "#FF0000"));
+        var categoryResponse = await _client.PostAsJsonAsync("/api/categories",
+            new CreateCategoryDto("Test Category"));
         var categoryContent = await categoryResponse.Content.ReadAsStringAsync();
         var categoryJson = JsonDocument.Parse(categoryContent);
         var categoryId = categoryJson.RootElement.GetProperty("id").GetGuid();
@@ -122,13 +122,13 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
     public async Task MarkTaskDone_ShouldUpdateTask()
     {
         // Arrange - Create category and task
-        var categoryResponse = await _client.PostAsJsonAsync("/api/categories", 
-            new CreateCategoryDto("Test", "#000000"));
+        var categoryResponse = await _client.PostAsJsonAsync("/api/categories",
+            new CreateCategoryDto("Test"));
         var categoryContent = await categoryResponse.Content.ReadAsStringAsync();
         var categoryJson = JsonDocument.Parse(categoryContent);
         var categoryId = categoryJson.RootElement.GetProperty("id").GetGuid();
 
-        var taskResponse = await _client.PostAsJsonAsync("/api/tasks", 
+        var taskResponse = await _client.PostAsJsonAsync("/api/tasks",
             new CreateTaskDto("Task to Complete", "Desc", categoryId, "Low", null));
         var taskContent = await taskResponse.Content.ReadAsStringAsync();
         var taskJson = JsonDocument.Parse(taskContent);
@@ -157,8 +157,8 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
     public async Task DeleteTask_ShouldReturnNoContent()
     {
         // Arrange - Create category and task
-        var categoryResponse = await _client.PostAsJsonAsync("/api/categories", 
-            new CreateCategoryDto("Test", "#000000"));
+        var categoryResponse = await _client.PostAsJsonAsync("/api/categories",
+            new CreateCategoryDto("Test"));
         var categoryContent = await categoryResponse.Content.ReadAsStringAsync();
         var categoryJson = JsonDocument.Parse(categoryContent);
         var categoryId = categoryJson.RootElement.GetProperty("id").GetGuid();
@@ -183,7 +183,7 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
         using var scope = _factory.Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        var category = new Category("Test Category", "#FF0000");
+        var category = new Category("Test Category");
         await context.Categories.AddAsync(category);
         await context.SaveChangesAsync();
 
@@ -227,7 +227,7 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
         using var scope = _factory.Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        var category = new Category("Test Category", "#FF0000");
+        var category = new Category("Test Category");
         await context.Categories.AddAsync(category);
         await context.SaveChangesAsync();
 
@@ -275,7 +275,7 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
         using var scope = _factory.Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        var category = new Category("Test Category", "#FF0000");
+        var category = new Category("Test Category");
         await context.Categories.AddAsync(category);
         await context.SaveChangesAsync();
 
@@ -299,7 +299,7 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
         using var scope = _factory.Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        var category = new Category("Test Category", "#FF0000");
+        var category = new Category("Test Category");
         await context.Categories.AddAsync(category);
         await context.SaveChangesAsync();
 

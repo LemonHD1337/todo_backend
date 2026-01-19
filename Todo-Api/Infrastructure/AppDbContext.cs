@@ -24,8 +24,6 @@ public class AppDbContext : DbContext
             entity.Property(e => e.Name)
                 .IsRequired()
                 .HasMaxLength(100);
-            entity.Property(e => e.Color)
-                .HasMaxLength(20);
         });
 
         modelBuilder.Entity<TodoTask>(entity =>
@@ -75,8 +73,8 @@ public class AppDbContext : DbContext
     {
         if (!await Categories.AnyAsync())
         {
-            var workCategory = new Category("Work", "#FF5733");
-            var homeCategory = new Category("Home", "#33C1FF");
+            var workCategory = new Category("Work");
+            var homeCategory = new Category("Home");
 
             await Categories.AddRangeAsync(workCategory, homeCategory);
             await SaveChangesAsync();

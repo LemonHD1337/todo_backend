@@ -55,34 +55,6 @@ public class TaskPriorityTests
     }
 
     [Fact]
-    public void OperatorPlus_ShouldAddValues()
-    {
-        // Arrange
-        var low = new TaskPriority(Priority.Low);
-        var medium = new TaskPriority(Priority.Medium);
-
-        // Act
-        var result = low + medium;
-
-        // Assert
-        result.Value.Should().Be(1);
-    }
-
-    [Fact]
-    public void OperatorPlus_ShouldCapAt3()
-    {
-        // Arrange
-        var critical1 = new TaskPriority(Priority.Critical);
-        var critical2 = new TaskPriority(Priority.Critical);
-
-        // Act
-        var result = critical1 + critical2;
-
-        // Assert
-        result.Value.Should().Be(3);
-    }
-
-    [Fact]
     public void OperatorLessThan_ShouldCompareCorrectly()
     {
         // Arrange

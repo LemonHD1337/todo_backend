@@ -73,29 +73,6 @@ public class DiagnosticsServiceTests
     }
 
     [Fact]
-    public void RunSelfTest_ShouldTestPriorityAddition()
-    {
-        // Act
-        var result = DiagnosticsService.RunSelfTest();
-
-        // Assert
-        result.Should().Contain("Priority addition");
-        result.Should().Contain("✓");
-    }
-
-    [Fact]
-    public void RunSelfTest_ShouldTestPriorityOverflow()
-    {
-        // Act
-        var result = DiagnosticsService.RunSelfTest();
-
-        // Assert
-        result.Should().Contain("Priority overflow");
-        result.Should().Contain("capped at 3");
-        result.Should().Contain("✓");
-    }
-
-    [Fact]
     public void RunSelfTest_ShouldTestUpdateTimestamp()
     {
         // Act
