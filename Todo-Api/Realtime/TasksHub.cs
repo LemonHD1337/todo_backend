@@ -37,27 +37,6 @@ public class TasksHub : Hub
             Context.ConnectionId, categoryId);
     }
 
-    // Global Chat
-    public async Task SendGlobalMessage(string author, string message)
-    {
-        if (string.IsNullOrWhiteSpace(author))
-            throw new ArgumentException("Author cannot be empty", nameof(author));
-
-        if (string.IsNullOrWhiteSpace(message))
-            throw new ArgumentException("Message cannot be empty", nameof(message));
-
-        var messageData = new
-        {
-            Author = author,
-            Message = message,
-            CreatedAt = DateTime.UtcNow
-        };
-
-        await Clients.All.SendAsync("GlobalMessageReceived", messageData);
-        _logger.LogInformation("Global message sent by {Author}", author);
-    }
-
-    // Task-specific Chat (Comments)
     public async Task JoinTask(string taskId)
     {
         await Groups.AddToGroupAsync(Context.ConnectionId, $"task-{taskId}");

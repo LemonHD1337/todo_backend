@@ -13,7 +13,7 @@ public class TodoTaskTests
     {
         // Arrange
         var categoryId = Guid.NewGuid();
-        var dueDate = DateTime.UtcNow.AddDays(7);
+        var dueDate = DateTime.Now.AddDays(7);
 
         // Act
         var task = new TodoTask("Test Task", "Description", categoryId, Priority.High, dueDate);

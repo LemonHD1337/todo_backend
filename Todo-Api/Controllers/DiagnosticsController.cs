@@ -41,7 +41,7 @@ public class DiagnosticsController : ControllerBase
         {
             Type = "Info",
             Message = "This is a sample broadcast from the diagnostics endpoint",
-            Timestamp = DateTime.UtcNow
+            Timestamp = DateTime.Now
         };
 
         await _hubContext.Clients.All.SendAsync("Info", message);

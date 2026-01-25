@@ -16,13 +16,13 @@ public abstract class BaseEntity
     protected BaseEntity()
     {
         _id = Guid.NewGuid();
-        CreatedAt = DateTime.UtcNow;
-        UpdatedAt = DateTime.UtcNow;
+        CreatedAt = DateTime.Now;
+        UpdatedAt = DateTime.Now;
     }
 
     public void UpdateTimestamp()
     {
-        UpdatedAt = DateTime.UtcNow;
+        UpdatedAt = DateTime.Now;
     }
 
     public abstract string GetDebug();

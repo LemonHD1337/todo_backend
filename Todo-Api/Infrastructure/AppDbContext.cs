@@ -84,7 +84,7 @@ public class AppDbContext : DbContext
                 "Write comprehensive documentation for the Todo API project",
                 workCategory.Id,
                 Priority.High,
-                DateTime.UtcNow.AddDays(7)
+                DateTime.Now.AddDays(7)
             );
 
             var task2 = new TodoTask(
@@ -92,7 +92,7 @@ public class AppDbContext : DbContext
                 "Milk, eggs, bread, and vegetables",
                 homeCategory.Id,
                 Priority.Medium,
-                DateTime.UtcNow.AddDays(1)
+                DateTime.Now.AddDays(1)
             );
 
             await Tasks.AddRangeAsync(task1, task2);

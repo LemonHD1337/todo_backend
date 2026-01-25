@@ -30,14 +30,13 @@ public class TasksHubTests
         
         _clientsMock.Setup(c => c.All).Returns(_clientProxyMock.Object);
         _clientsMock.Setup(c => c.Group(It.IsAny<string>())).Returns(_clientProxyMock.Object);
-        
-        // Use reflection to set the Context and Clients properties
+
         var contextProperty = typeof(Hub).GetProperty("Context");
         contextProperty!.SetValue(_hub, _contextMock.Object);
-        
+
         var clientsProperty = typeof(Hub).GetProperty("Clients");
         clientsProperty!.SetValue(_hub, _clientsMock.Object);
-        
+
         var groupsProperty = typeof(Hub).GetProperty("Groups");
         groupsProperty!.SetValue(_hub, _groupManagerMock.Object);
     }
@@ -70,51 +69,6 @@ public class TasksHubTests
         _groupManagerMock.Verify(
             g => g.RemoveFromGroupAsync("test-connection-id", $"category_{categoryId}", default),
             Times.Once);
-    }
-
-    [Fact]
-    public async Task SendGlobalMessage_WithValidData_ShouldBroadcastToAll()
-    {
-        // Arrange
-        var author = "John Doe";
-        var message = "Hello, world!";
-
-        // Act
-        await _hub.SendGlobalMessage(author, message);
-
-        // Assert
-        _clientProxyMock.Verify(
-            c => c.SendCoreAsync(
-                "GlobalMessageReceived",
-                It.Is<object[]>(o => o.Length == 1),
-                default),
-            Times.Once);
-    }
-
-    [Fact]
-    public async Task SendGlobalMessage_WithEmptyAuthor_ShouldThrowException()
-    {
-        // Arrange
-        var author = "";
-        var message = "Hello, world!";
-
-        // Act & Assert
-        var act = async () => await _hub.SendGlobalMessage(author, message);
-        await act.Should().ThrowAsync<ArgumentException>()
-            .WithMessage("Author cannot be empty*");
-    }
-
-    [Fact]
-    public async Task SendGlobalMessage_WithEmptyMessage_ShouldThrowException()
-    {
-        // Arrange
-        var author = "John Doe";
-        var message = "";
-
-        // Act & Assert
-        var act = async () => await _hub.SendGlobalMessage(author, message);
-        await act.Should().ThrowAsync<ArgumentException>()
-            .WithMessage("Message cannot be empty*");
     }
 
     [Fact]
@@ -153,7 +107,6 @@ public class TasksHubTests
         // Act
         await _hub.OnConnectedAsync();
 
-        // Assert - verify that logger was called (we can't easily verify the exact message)
         _loggerMock.Verify(
             x => x.Log(
                 LogLevel.Information,

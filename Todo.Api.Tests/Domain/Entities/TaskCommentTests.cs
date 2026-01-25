@@ -22,7 +22,7 @@ public class TaskCommentTests
         comment.Author.Should().Be(author);
         comment.Message.Should().Be(message);
         comment.Id.Should().NotBeEmpty();
-        comment.CreatedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
+        comment.CreatedAt.Should().BeCloseTo(DateTime.Now, TimeSpan.FromSeconds(1));
     }
 
     [Fact]
@@ -127,7 +127,7 @@ public class TaskCommentTests
         // Assert
         comment.Id.Should().NotBeEmpty();
         comment.TaskId.Should().BeEmpty();
-        comment.CreatedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
+        comment.CreatedAt.Should().BeCloseTo(DateTime.Now, TimeSpan.FromSeconds(1));
     }
 
     [Fact]

@@ -131,7 +131,7 @@ public class TasksControllerTests : IDisposable
             "Description",
             category.Id,
             "High",
-            DateTime.UtcNow.AddDays(7));
+            DateTime.Now.AddDays(7));
 
         TodoTask? capturedTask = null;
         _repositoryMock.Setup(r => r.AddAsync(It.IsAny<TodoTask>()))

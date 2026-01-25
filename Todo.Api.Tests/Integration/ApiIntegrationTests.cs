@@ -107,7 +107,7 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
             "Test Description",
             categoryId,
             "High",
-            DateTime.UtcNow.AddDays(7));
+            DateTime.Now.AddDays(7));
 
         // Act
         var response = await _client.PostAsJsonAsync("/api/tasks", newTask);
